@@ -16,7 +16,7 @@ public record Iban(String value) {
             throw new IllegalArgumentException("IBAN failed the mod-97 check");
     }
 
-    private static int mod97(String rearranged) {
+    public static int mod97(String rearranged) {
         int remainder = 0;
         for (char c : rearranged.toCharArray()) {
             int n = Character.getNumericValue(c);

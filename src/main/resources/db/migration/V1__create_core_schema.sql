@@ -80,6 +80,7 @@ CREATE TABLE idempotency_records
     created_at      TIMESTAMPTZ  NOT NULL DEFAULT now(),
 
     CONSTRAINT fk_idempotency_record_user FOREIGN KEY (user_id) REFERENCES users(id),
+    CONSTRAINT fk_idempotency_record_transfer_id FOREIGN KEY (transfer_id) REFERENCES transfers(id),
     CONSTRAINT uk_idempotency_user_key UNIQUE (user_id,idempotency_key)
 
 );

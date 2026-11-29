@@ -7,10 +7,14 @@ import com.example.mini_bank.domain.valueObjects.Iban;
 import com.example.mini_bank.domain.valueObjects.Money;
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+import java.util.Currency;
+import java.util.Objects;
+
 @Entity
 @Table(name = "accounts")
 public class Account {
-    @Id @GeneratedValue
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(name = "user_id",nullable = false)
@@ -59,6 +63,13 @@ public class Account {
 
     protected Account(){}
 
+    private Account(Long userId,Iban iban,Money balance){
+        this.userId = Objects.requireNonNull(userId);
+        this.iban = Objects.requireNonNull(iban);
+        this.balance = Objects.requireNonNull(balance);
+        status = AccountStatus.ACTIVE;
+    }
+
 
     public void withdraw(Money amount){
         ensureActive();
@@ -77,6 +88,31 @@ public class Account {
         if(status != AccountStatus.ACTIVE){
             throw new AccountNotActiveException(id,status);
         }
+    }
+
+    public static Account open(Long userId, Iban iban, Currency currency){
+        return new Account(userId,iban,new Money(new BigDecimal("0"),currency));
+    }
+
+    public void close(){
+        if(status == AccountStatus.CLOSED){
+            throw new IllegalStateException("account is already closed");
+        }
+        status = AccountStatus.CLOSED;
+    }
+
+    public void freeze(){
+        if(status == AccountStatus.FREEZE){
+            throw new IllegalStateException("account is already frozen");
+        }
+        status = AccountStatus.FREEZE;
+    }
+
+    public void unfreeze(){
+        if(!(status == AccountStatus.FREEZE)){
+            throw new IllegalStateException("account is already unfrozen");
+        }
+        status = AccountStatus.ACTIVE;
     }
 
     public Long getId() {

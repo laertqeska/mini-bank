@@ -1,0 +1,7 @@
+package com.example.mini_bank.infrastructure.exceptions;
+
+public class AccountNotFoundException extends RuntimeException {
+    public AccountNotFoundException() {
+        super("Account not found");
+    }
+}

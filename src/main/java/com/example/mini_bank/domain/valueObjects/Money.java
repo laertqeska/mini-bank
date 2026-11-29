@@ -1,9 +1,9 @@
 package com.example.mini_bank.domain.valueObjects;
 
 import com.example.mini_bank.domain.exceptions.CurrencyMismatchException;
+import com.example.mini_bank.domain.exceptions.InvalidAmountException;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.Currency;
 import java.util.Objects;
 
@@ -14,7 +14,9 @@ public record Money(
     public Money{
         Objects.requireNonNull(amount,"amount cannot be null");
         Objects.requireNonNull(currency,"currency cannot be null");
-        amount = amount.setScale(2, RoundingMode.HALF_EVEN);
+        if(amount.scale() > 2){
+            throw new InvalidAmountException("amount cannot have more than 2 decimal places");
+        }
     }
 
     public Money add(Money other){
