@@ -6,7 +6,7 @@ import java.time.Instant;
 import java.util.Objects;
 
 @Entity
-@Table(name = "reconciliation_run")
+@Table(name = "reconciliation_runs")
 public class ReconciliationRun {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

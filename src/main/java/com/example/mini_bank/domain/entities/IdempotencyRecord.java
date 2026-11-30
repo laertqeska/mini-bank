@@ -15,7 +15,7 @@ import java.util.Objects;
         )}
 )
 public class IdempotencyRecord {
-    @Id @GeneratedValue
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY,optional = false)
@@ -61,6 +61,19 @@ public class IdempotencyRecord {
         return new IdempotencyRecord(user,key,requestHash);
     }
 
+
+    public void complete(Long transferId, Integer responseStatus) {
+        Objects.requireNonNull(transferId, "Transfer ID cannot be null");
+        Objects.requireNonNull(responseStatus, "Response status cannot be null");
+
+        if (this.transferId != null) {
+            throw new IllegalStateException("Idempotency record already completed");
+        }
+
+        this.transferId = transferId;
+        this.responseStatus = responseStatus;
+    }
+
     public Long getId() {
         return id;
     }
@@ -73,6 +86,8 @@ public class IdempotencyRecord {
         return idempotencyKey;
     }
 
+    public Long getTransferId() { return transferId; }
+
     public String getRequestHash() {
         return requestHash;
     }
@@ -84,4 +99,5 @@ public class IdempotencyRecord {
     public Instant getCreatedAt() {
         return createdAt;
     }
+
 }

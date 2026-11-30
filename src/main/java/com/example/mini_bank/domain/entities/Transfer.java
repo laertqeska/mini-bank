@@ -10,7 +10,7 @@ import java.util.Objects;
 @Entity
 @Table(name = "transfers")
 public class Transfer {
-    @Id @GeneratedValue
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY,optional = false)

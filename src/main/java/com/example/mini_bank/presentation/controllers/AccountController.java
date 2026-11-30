@@ -8,6 +8,8 @@ import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/accounts")
 public class AccountController {
@@ -20,6 +22,16 @@ public class AccountController {
     @PostMapping
     public AccountResponse createAccount(@AuthenticationPrincipal AuthUser authUser, @Valid @RequestBody CreateAccountRequest request){
         return AccountResponse.from(accountService.createAccount(authUser.getId(),request));
+    }
+
+    @GetMapping
+    public List<AccountResponse> getAccounts(
+            @AuthenticationPrincipal AuthUser authUser
+    ) {
+        return accountService.getAccounts(authUser.getId())
+                .stream()
+                .map(AccountResponse::from)
+                .toList();
     }
 
     @GetMapping("/{id}")
