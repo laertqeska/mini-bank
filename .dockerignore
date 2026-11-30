@@ -1,0 +1,19 @@
+# Build output: the container builds its own
+target/
+
+# Git and IDE files
+.git
+.gitignore
+.idea/
+.vscode/
+*.iml
+
+# Local secrets: must never end up in an image
+.env
+.env.*
+!.env.example
+
+# Docker files and docs are not needed inside the image
+Dockerfile
+compose.yaml
+*.md

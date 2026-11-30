@@ -1,0 +1,7 @@
+# Local development only.
+# Exposes PostgreSQL to the host machine for IntelliJ connections.
+
+services:
+  db:
+    ports:
+      - "127.0.0.1:15432:5432"
